@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Soal Online Matematika Kelas 6 – SDIT Insantama Bogor</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --indigo: #312e81;
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #6ee7b7;
+      --rose: #e11d48;
+      --rose-light: #fff1f2;
+      --rose-border: #fda4af;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --radius: 16px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+    }
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 11px; color: #cbd5e1; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover:not(:disabled) { background: #047857; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.2); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+    .btn-outline { background: #fff; color: var(--text); border-color: #cbd5e1; }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+    .btn-danger { background: var(--rose-light); color: var(--rose); border-color: var(--rose-border); }
+    .btn-danger:hover { background: #ffe4e6; }
+    .btn-full { width: 100%; padding: 12px 16px; font-size: 14px; }
+
+    /* Layout */
+    main {
+      flex: 1;
+      max-width: 1020px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+    }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Home Grid */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .home-grid { grid-template-columns: 1fr; }
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #047857 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      color: #a7f3d0;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h2 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    .hero p { font-size: 14px; color: #e2e8f0; margin-bottom: 14px; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .bab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) {
+      .bab-grid { grid-template-columns: 1fr; }
+    }
+    .bab-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+    .bab-item strong { display: block; color: #1e3a8a; margin-bottom: 3px; font-size: 13px; }
+    .bab-item span { color: var(--text-muted); }
+
+    /* Form */
+    .form-group { margin-bottom: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus { outline: 2px solid #93c5fd; border-color: var(--primary); }
+    .form-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Quiz View */
+    .quiz-wrap { max-width: 780px; margin: 0 auto; }
+    .quiz-meta-card { margin-bottom: 14px; padding: 14px 16px; }
+    .quiz-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge-blue { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .badge-emerald { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .badge-amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .timer-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 13px;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .q-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .q-num-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-num-btn.current { background: #1d4ed8; color: #fff; border-color: #1e40af; box-shadow: 0 0 0 2px #93c5fd; }
+    .q-num-btn.correct { background: #10b981; color: #fff; border-color: #059669; }
+    .q-num-btn.wrong { background: #f43f5e; color: #fff; border-color: #e11d48; }
+
+    .question-text {
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .question-visual {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .option-btn {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: #3b82f6; background: #eff6ff; }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.opt-correct { border-color: #10b981; background: #ecfdf5; color: #064e3b; }
+    .option-btn.opt-wrong { border-color: #f43f5e; background: #fff1f2; color: #881337; }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Explanation Box */
+    .exp-box {
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+    .exp-correct { background: var(--emerald-light); border-color: var(--emerald-border); }
+    .exp-wrong { background: var(--rose-light); border-color: var(--rose-border); }
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .exp-steps { font-size: 13.5px; color: #1e293b; }
+    .exp-step {
+      padding-left: 10px;
+      border-left: 3px solid #94a3b8;
+      margin-bottom: 8px;
+      line-height: 1.55;
+    }
+    .ko-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 4px;
+      color: #0f172a;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.9em;
+      line-height: 1.05;
+      margin: 0 2px;
+    }
+    .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 4px; }
+    .frac > span:last-child { padding: 0 4px; }
+
+    .quiz-nav-footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Results */
+    .result-card { max-width: 720px; margin: 0 auto; text-align: center; padding: 28px 20px; }
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 14px auto;
+      background: linear-gradient(135deg, #1e3a8a, #059669);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.25);
+    }
+    .score-circle .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #a7f3d0; font-weight: 700; }
+    .score-circle .val { font-size: 48px; font-weight: 800; line-height: 1; margin-top: 4px; }
+    .stat-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 440px;
+      margin: 16px auto;
+    }
+    .stat-box {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .stat-box .num { font-size: 22px; font-weight: 800; }
+    .stat-box .txt { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      text-align: left;
+      margin: 18px 0;
+    }
+    .bd-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    /* Dashboard */
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .dash-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .dash-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    .dash-filter {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .dash-filter input { flex: 1; min-width: 180px; }
+    .dash-filter select { width: 170px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: #f8fafc; font-weight: 700; color: #475569; }
+    tr:last-child td { border-bottom: none; }
+    .score-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .pass { background: #d1fae5; color: #065f46; }
+    .warn { background: #fef3c7; color: #92400e; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .takonsa-table th, .takonsa-table td {
+      text-align: center;
+      padding: 6px 4px;
+      border: 1px solid #cbd5e1;
+      font-size: 11.5px;
+    }
+    .takonsa-table th { background: #0f172a; color: #fff; }
+    .takonsa-berat th { background: #059669; color: #fff; }
+    .takonsa-mini {
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .takonsa-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .takonsa-mini table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 11px;
+    }
+    .takonsa-mini th, .takonsa-mini td {
+      padding: 4px 2px;
+      text-align: center;
+      border: 1px solid #cbd5e1;
+      white-space: normal;
+    }
+    .takonsa-mini th { background: #1e3a8a; color: #ffffff; font-weight: 700; }
+    .takonsa-mini.is-weight th { background: #047857; }
+    .takonsa-cell-from { background: #fef08a; color: #0f172a; font-weight: 800; box-shadow: inset 0 0 0 2px #d97706; }
+    .takonsa-cell-to { background: #d1fae5; color: #065f46; font-weight: 800; box-shadow: inset 0 0 0 2px #059669; }
+    .takonsa-cell-both { background: #bfdbfe; color: #1e3a8a; font-weight: 800; box-shadow: inset 0 0 0 2px #1d4ed8; }
+    .takonsa-cell-val { background: #f8fafc; font-weight: 700; color: #0f172a; }
+    .takonsa-mini-foot {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 12px;
+      color: #64748b;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="showView('home')">
+        <div class="brand-icon">M6</div>
+        <div>
+          <h1>Latihan Matematika Kelas 6</h1>
+          <p>SDIT Insantama Bogor &bull; Kurikulum Merdeka Fase C</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" onclick="openModal('takonsa-modal')">Panduan TAKONSA</button>
+        <button type="button" class="btn btn-emerald" onclick="showView('dashboard')">Dashboard Guru</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- 1. BERANDA -->
+    <section id="view-home">
+      <div class="home-grid">
+        <div>
+          <div class="hero">
+            <span class="hero-badge">20 Soal Pilihan Ganda &bull; Acak &amp; Seimbang</span>
+            <h2>Siap Berlatih Matematika Kelas 6?</h2>
+            <p>
+              Setiap sesi berisi tepat <strong>20 soal Pilihan Ganda (A–D) baru</strong> yang diambil seimbang per sub-topik.
+              Dilengkapi ilustrasi SVG tajam, <strong>Kekuatan Operasi (KO) vertikal</strong>, <strong>soal cerita</strong>,
+              dan <strong>pembahasan langkah demi langkah</strong>.
+            </p>
+            <div class="hero-chips">
+              <span class="chip">&#10003; Tanpa Batas Ulang</span>
+              <span class="chip">&#10003; Benar &times; 5 = 100</span>
+              <span class="chip">&#10003; KO &amp; Cerita Tiap BAB</span>
+              <span class="chip">&#10003; Tabel TAKONSA</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:800;color:#0f172a;">Cakupan Materi (BAB 2 – BAB 7)</h3>
+            <div class="bab-grid">
+              <div class="bab-item">
+                <strong>BAB 2: Geometri, Sudut &amp; Cacah</strong>
+                <span>Sifat bangun datar &amp; ruang, kubus satuan non-balok, 3 pola jaring-jaring kubus, sudut segitiga/segiempat/jam, KO &amp; cerita.</span>
+              </div>
+              <div class="bab-item">
+                <strong>BAB 3: Pembulatan &amp; TAKONSA</strong>
+                <span>Pembulatan &amp; taksiran, konversi panjang, berat (T–Kw–x), volume/liter, waktu, KO &amp; soal cerita.</span>
+              </div>
+              <div class="bab-item">
+                <strong>BAB 4: Luas &amp; Keliling</strong>
+                <span>Persegi, persegi panjang, segitiga, trapesium, denah bangun gabungan SVG, KO &amp; cerita.</span>
+              </div>
+              <div class="bab-item">
+                <strong>BAB 5: Volume Bangun Ruang</strong>
+                <span>Volume kubus, balok, prisma segitiga, tabung (&pi; = 22/7), KO &amp; soal cerita air/tangki.</span>
+              </div>
+              <div class="bab-item">
+                <strong>BAB 6: Pengolahan Data</strong>
+                <span>Mean, median, modus, diagram batang &amp; grafik garis SVG, KO &amp; soal cerita.</span>
+              </div>
+              <div class="bab-item">
+                <strong>BAB 7: FPB, KPK &amp; Pecahan</strong>
+                <span>FPB/KPK 2 bilangan, operasi pecahan (+, &minus;, &times;, :), desimal/persen, KO &amp; cerita.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:4px;">Identitas Siswa</h3>
+          <p style="font-size:12.5px;color:#64748b;margin-bottom:16px;">Lengkapi data diri untuk memulai sesi latihan baru.</p>
+
+          <form id="start-form" onsubmit="handleStart(event)">
+            <div class="form-group">
+              <label for="inp-name">Nama Lengkap Siswa</label>
+              <input id="inp-name" type="text" required placeholder="Contoh: Ahmad Fauzan">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inp-class">Kelas</label>
+                <select id="inp-class" required>
+                  <option value="6A">6A</option>
+                  <option value="6B">6B</option>
+                  <option value="6C">6C</option>
+                  <option value="6D">6D</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="inp-absen">No. Absen</label>
+                <input id="inp-absen" type="number" min="1" max="50" required placeholder="12">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inp-mode">Pilih Mode Latihan</label>
+              <select id="inp-mode">
+                <option value="ALL">Semua Bab (Acak BAB 2–7)</option>
+                <option value="BAB 2">Fokus BAB 2 – Geometri, Sudut &amp; Cacah</option>
+                <option value="BAB 3">Fokus BAB 3 – Pembulatan, Taksiran &amp; TAKONSA</option>
+                <option value="BAB 4">Fokus BAB 4 – Luas &amp; Keliling Bangun Datar</option>
+                <option value="BAB 5">Fokus BAB 5 – Volume Bangun Ruang</option>
+                <option value="BAB 6">Fokus BAB 6 – Pengolahan Data</option>
+                <option value="BAB 7">Fokus BAB 7 – FPB, KPK &amp; Pecahan</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Mulai Latihan (20 Soal) &rarr;</button>
+          </form>
+
+          <div class="form-footer">
+            <span>Kode Sesi: <strong id="seed-label" style="font-family:monospace;color:#1e3a8a;">-</strong></span>
+            <button type="button" style="background:none;border:none;color:#059669;font-weight:700;cursor:pointer;" onclick="openModal('takonsa-modal')">Lihat TAKONSA</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN KUIS -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-wrap">
+        <div class="card quiz-meta-card">
+          <div class="quiz-top-row">
+            <div class="badges">
+              <strong id="q-progress-text" style="font-size:14px;">Soal 1 / 20</strong>
+              <span id="q-bab-badge" class="badge badge-blue">BAB 2</span>
+              <span id="q-review-badge" class="badge badge-amber hidden">Review BAB</span>
+              <span id="q-topic-badge" class="badge badge-emerald">Topik</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+<!-- ... existing ... -->
+      return '<svg viewBox="0 0 360 175" style="width:100%;max-width:390px;height:auto;">' +
+             '<text x="180" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">' + title + '</text>' +
+             '<line x1="' + left + '" y1="' + top + '" x2="' + left + '" y2="' + bottom + '" stroke="#94a3b8" stroke-width="1.5"/>' +
+             '<line x1="' + left + '" y1="' + bottom + '" x2="' + (right + 10) + '" y2="' + bottom + '" stroke="#94a3b8" stroke-width="1.5"/>' +
+             '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>' +
+             dots + '</svg>';
+    }
+
+    // ==================== HELPER TAKONSA ====================
+    function renderTakonsaTable(type, fromUnit, toUnit, value) {
+      var isWeight = (type === 'weight');
+      var cols = isWeight
+        ? ['T', 'Kw', '-', 'kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg']
+        : ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'];
+      var fromIdx = cols.indexOf(fromUnit);
+      var toIdx = cols.indexOf(toUnit);
+      if (fromIdx === -1) fromIdx = 0;
+      if (toIdx === -1) toIdx = cols.length - 1;
+
+      var steps = Math.abs(toIdx - fromIdx);
+      var direction = toIdx > fromIdx ? 'turun' : (toIdx < fromIdx ? 'naik' : 'tetap');
+      var factor = Math.pow(10, steps);
+      var numVal = Number(value);
+      var converted = isNaN(numVal) ? value : (
+        direction === 'turun' ? numVal * factor :
+        direction === 'naik' ? numVal / factor : numVal
+      );
+      var formattedConverted = (typeof converted === 'number')
+        ? Number(converted.toFixed(6)).toLocaleString('id-ID')
+        : String(converted);
+      var formattedInput = (typeof numVal === 'number' && !isNaN(numVal))
+        ? numVal.toLocaleString('id-ID')
+        : String(value);
+
+      var ruleText = direction === 'turun'
+        ? 'Turun ' + steps + ' langkah (&times;' + fmtNum(factor) + ')'
+        : (direction === 'naik'
+          ? 'Naik ' + steps + ' langkah (&divide;' + fmtNum(factor) + ')'
+          : 'Satuan sama (0 langkah)');
+
+      var thHtml = '';
+      var tdHtml = '';
+      for (var i = 0; i < cols.length; i++) {
+        var c = cols[i];
+        var cls = '';
+        if (i === fromIdx && i === toIdx) cls = 'takonsa-cell-both';
+        else if (i === fromIdx) cls = 'takonsa-cell-from';
+        else if (i === toIdx) cls = 'takonsa-cell-to';
+
+        thHtml += '<th class="' + cls + '">' + c + '</th>';
+        var cellContent = '';
+        if (i === fromIdx) cellContent = formattedInput;
+        else if (i === toIdx) cellContent = formattedConverted;
+        else if (direction === 'turun' && i > fromIdx && i < toIdx) cellContent = '0';
+        else cellContent = '&middot;';
+        tdHtml += '<td class="' + cls + ' takonsa-cell-val">' + cellContent + '</td>';
+      }
+
+      return '<div class="takonsa-mini ' + (isWeight ? 'is-weight' : '') + '">' +
+             '<div class="takonsa-mini-head">' +
+             '<span>Tabel TAKONSA ' + (isWeight ? 'Berat' : 'Panjang') + '</span>' +
+             '<span>' + ruleText + '</span>' +
+             '</div>' +
+             '<div class="table-wrap"><table><thead><tr>' + thHtml + '</tr></thead><tbody><tr>' + tdHtml + '</tr></tbody></table></div>' +
+             '<div class="takonsa-mini-foot">' +
+             '<span style="background:#fef08a;padding:1px 5px;border-radius:4px;font-weight:700;">Asal: ' + fromUnit + '</span> ' +
+             '<span style="background:#d1fae5;padding:1px 5px;border-radius:4px;font-weight:700;">Tujuan: ' + toUnit + '</span> &rarr; ' +
+             '<strong>' + formattedInput + ' ' + fromUnit + ' = ' + formattedConverted + ' ' + toUnit + '</strong>' +
+             '</div></div>';
+    }
+
+    // ==================== BANK SOAL DINAMIS (BAB 2 – BAB 7) ====================
+    function buildQuestionPool() {
+      var pool = [];
+
+      // ================= BAB 2: Geometri, Sudut & Bilangan Cacah =================
+      var sbdBank = [
+        {
+          id: 'b2-sbd-persegi',
+          text: 'Bangun datar yang memiliki <strong>4 sisi sama panjang, 4 sudut siku-siku (90&deg;), diagonal sama panjang berpotongan tegak lurus, serta 4 simetri lipat dan 4 simetri putar</strong> adalah ....',
+          correct: 'Persegi', wrong: ['Persegi panjang', 'Belah ketupat', 'Jajargenjang'],
+          steps: ['Tahap 1: Persegi punya 4 sisi sama panjang dan 4 sudut 90&deg;.', 'Tahap 2: Simetri lipat dan putarnya sama-sama 4. Jadi jawabannya <strong>Persegi</strong>.']
+        },
+        {
+          id: 'b2-sbd-pp',
+          text: 'Bangun segiempat dengan <strong>2 pasang sisi berhadapan sama panjang, 4 sudut siku-siku, serta 2 simetri lipat dan 2 simetri putar</strong> adalah ....',
+          correct: 'Persegi panjang', wrong: ['Persegi', 'Layang-layang', 'Trapesium sama kaki'],
+          steps: ['Tahap 1: Persegi panjang punya 2 pasang sisi berhadapan sama panjang.', 'Tahap 2: Keempat sudutnya siku-siku (90&deg;) dengan 2 simetri lipat dan 2 simetri putar.']
+        },
+        {
+          id: 'b2-sbd-sg3-ss',
+          text: 'Banyak <strong>simetri lipat, simetri putar, dan besar tiap sudut</strong> pada <strong>segitiga sama sisi</strong> adalah ....',
+          correct: '3 simetri lipat, 3 simetri putar, sudut 60&deg;',
+          wrong: ['2 simetri lipat, 2 simetri putar, sudut 60&deg;', '3 simetri lipat, 1 simetri putar, sudut 90&deg;', '1 simetri lipat, 3 simetri putar, sudut 45&deg;'],
+          steps: ['Tahap 1: Total sudut segitiga = 180&deg;, ketiga sudut sama besar maka 180&deg; &divide; 3 = 60&deg;.', 'Tahap 2: Memiliki <strong>3 simetri lipat dan 3 simetri putar</strong>.']
+        },
+        {
+          id: 'b2-sbd-sg3-sk',
+          text: 'Manakah sifat utama <strong>segitiga sama kaki</strong>?',
+          correct: '2 sisi sama panjang, 2 sudut sama besar, dan 1 simetri lipat',
+          wrong: ['Ketiga sisinya berbeda panjang', 'Memiliki 3 simetri lipat', 'Memiliki 2 sudut siku-siku'],
+          steps: ['Tahap 1: Segitiga sama kaki punya sepasang kaki sama panjang dan 2 sudut alas sama besar.', 'Tahap 2: Memiliki tepat <strong>1 simetri lipat</strong>.']
+        },
+        {
+          id: 'b2-sbd-bk',
+          text: 'Bangun datar yang memiliki <strong>4 sisi sama panjang, sudut berhadapan sama besar (bukan 90&deg;), dan diagonal berpotongan tegak lurus</strong> adalah ....',
+          correct: 'Belah ketupat', wrong: ['Persegi panjang', 'Trapesium siku-siku', 'Layang-layang'],
+          steps: ['Tahap 1: Keempat sisi belah ketupat sama panjang.', 'Tahap 2: Diagonalnya berpotongan tegak lurus dan membagi dua sama panjang.']
+        },
+        {
+          id: 'b2-sbd-ll',
+          text: 'Ciri khusus bangun datar <strong>layang-layang</strong> yang benar adalah ....',
+          correct: '2 pasang sisi berdekatan sama panjang, diagonal tegak lurus, 1 simetri lipat',
+          wrong: ['4 sisi sama panjang dan 4 simetri lipat', '2 pasang sisi sejajar dan 2 simetri putar', 'Tidak memiliki diagonal tegak lurus'],
+          steps: ['Tahap 1: Layang-layang punya 2 pasang sisi berdekatan sama panjang.', 'Tahap 2: Diagonal saling tegak lurus dan memiliki <strong>1 simetri lipat</strong>.']
+        },
+        {
+          id: 'b2-sbd-jg',
+          text: 'Sifat bangun datar <strong>jajargenjang</strong> yang benar adalah ....',
+          correct: 'Sisi berhadapan sejajar &amp; sama panjang, sudut berhadapan sama besar',
+          wrong: ['Keempat sudutnya siku-siku', 'Memiliki 2 simetri lipat', 'Keempat sisinya selalu sama panjang'],
+          steps: ['Tahap 1: Jajargenjang memiliki 2 pasang sisi sejajar dan sama panjang.', 'Tahap 2: Sudut berhadapan sama besar (total sudut segiempat = 360&deg;).']
+        },
+        {
+          id: 'b2-sbd-trap',
+          text: 'Bangun segiempat yang hanya memiliki <strong>tepat satu pasang sisi sejajar</strong> adalah ....',
+          correct: 'Trapesium', wrong: ['Jajargenjang', 'Persegi panjang', 'Belah ketupat'],
+          steps: ['Tahap 1: Jajargenjang, persegi panjang, dan belah ketupat memiliki 2 pasang sisi sejajar.', 'Tahap 2: <strong>Trapesium</strong> hanya punya 1 pasang sisi sejajar.']
+        }
+      ];
+      var sbd = pick(sbdBank);
+      pool.push(makeMCQ(sbd.correct, sbd.wrong, { id: sbd.id, bab: 'BAB 2', topic: 'Sifat Bangun Datar', text: sbd.text, steps: sbd.steps }));
+
+      var sbrBank = [
+        {
+          id: 'b2-sbr-kubus',
+          text: 'Banyak <strong>sisi, rusuk, dan titik sudut</strong> pada <strong>kubus</strong> berturut-turut adalah ....',
+          correct: '6 sisi, 12 rusuk, 8 titik sudut',
+          wrong: ['6 sisi, 8 rusuk, 12 titik sudut', '5 sisi, 9 rusuk, 6 titik sudut', '4 sisi, 6 rusuk, 4 titik sudut'],
+          steps: ['Tahap 1: Kubus punya 6 sisi persegi sama luas.', 'Tahap 2: Banyak rusuk = 12 dan titik sudut = 8.']
+        },
+        {
+          id: 'b2-sbr-prisma3',
+          text: 'Bangun ruang <strong>prisma segitiga</strong> memiliki sisi, rusuk, dan titik sudut sebanyak ....',
+          correct: '5 sisi, 9 rusuk, 6 titik sudut',
+          wrong: ['5 sisi, 8 rusuk, 5 titik sudut', '6 sisi, 12 rusuk, 8 titik sudut', '4 sisi, 6 rusuk, 4 titik sudut'],
+          steps: ['Tahap 1: Sisi = 2 segitiga + 3 persegi panjang = 5 sisi.', 'Tahap 2: Rusuk = 9 dan titik sudut = 6.']
+        },
+        {
+          id: 'b2-sbr-limas4',
+          text: 'Sebuah <strong>limas segiempat</strong> memiliki sisi, rusuk, dan titik sudut berturut-turut ....',
+          correct: '5 sisi, 8 rusuk, 5 titik sudut',
+          wrong: ['5 sisi, 9 rusuk, 6 titik sudut', '6 sisi, 12 rusuk, 8 titik sudut', '4 sisi, 8 rusuk, 4 titik sudut'],
+          steps: ['Tahap 1: Sisi = 1 alas + 4 sisi tegak segitiga = 5 sisi.', 'Tahap 2: Rusuk = 8 dan titik sudut = 5 (4 alas + 1 puncak).']
+        },
+        {
+          id: 'b2-sbr-tabung',
+          text: 'Sifat bangun ruang <strong>tabung</strong> yang benar adalah ....',
+          correct: '3 sisi, 2 rusuk lengkung, 0 titik sudut',
+          wrong: ['2 sisi, 1 rusuk lengkung, 1 titik puncak', '3 sisi, 3 rusuk, 0 titik sudut', '1 sisi lengkung, 0 rusuk, 0 titik sudut'],
+          steps: ['Tahap 1: Tabung punya 2 alas lingkaran + 1 selimut lengkung = 3 sisi.', 'Tahap 2: Memiliki 2 rusuk lengkung dan 0 titik sudut.']
+        },
+        {
+          id: 'b2-sbr-kerucut',
+          text: 'Bangun ruang dengan <strong>2 sisi, 1 rusuk lengkung, dan 1 titik puncak</strong> adalah ....',
+          correct: 'Kerucut', wrong: ['Tabung', 'Limas segitiga', 'Bola'],
+          steps: ['Tahap 1: Alas lingkaran + selimut mengerucut ke 1 titik puncak adalah ciri <strong>Kerucut</strong>.']
+        },
+        {
+          id: 'b2-sbr-bola',
+          text: 'Bangun ruang yang hanya memiliki <strong>1 sisi lengkung, 0 rusuk, dan 0 titik sudut</strong> adalah ....',
+          correct: 'Bola', wrong: ['Kerucut', 'Tabung', 'Prisma segitiga'],
+          steps: ['Tahap 1: <strong>Bola</strong> memiliki 1 sisi lengkung sempurna tanpa rusuk maupun titik sudut.']
+        }
+      ];
+      var sbr = pick(sbrBank);
+      pool.push(makeMCQ(sbr.correct, sbr.wrong, { id: sbr.id, bab: 'BAB 2', topic: 'Sifat Bangun Ruang', text: sbr.text, steps: sbr.steps }));
+
+      // Kubus satuan non-balok (3 jenis)
+      var hTall = pick([3, 4]), hLow = pick([1, 2]);
+      var lShape = buildLShapeCubes(hTall, hLow);
+      pool.push(makeMCQ(lShape.total + ' kubus satuan', [(lShape.total - 1) + ' kubus satuan', (lShape.total + 2) + ' kubus satuan', (lShape.total + 3) + ' kubus satuan'], {
+        id: 'b2-lshape-' + hTall + hLow, bab: 'BAB 2', topic: 'Kubus Satuan',
+        text: 'Perhatikan bangun <strong>huruf L bertingkat</strong> dari kubus satuan di bawah. Jumlah seluruh kubus satuan penyusunnya adalah ....',
+        visual: lShape.svg,
+        steps: [
+          'Tahap 1: Bagian tegak = 3 kolom &times; tinggi ' + hTall + ' = ' + lShape.tallTotal + ' kubus.',
+          'Tahap 2: Kaki huruf L = 2 kolom &times; tinggi ' + hLow + ' = ' + lShape.lowTotal + ' kubus.',
+          'Tahap 3: Total = ' + lShape.tallTotal + ' + ' + lShape.lowTotal + ' = <strong>' + lShape.total + ' kubus satuan</strong>.'
+        ]
+      }));
+
+      var st1 = pick([5, 6]), st2 = pick([3, 4]), st3 = pick([1, 2]);
+      var stair3 = buildStair3LayerCubes(st1, st2, st3);
+      pool.push(makeMCQ(stair3.total + ' kubus satuan', [(stair3.total - 2) + ' kubus satuan', (stair3.total + 1) + ' kubus satuan', (stair3.total + 2) + ' kubus satuan'], {
+        id: 'b2-stair3-' + st1 + st2 + st3, bab: 'BAB 2', topic: 'Kubus Satuan',
+        text: 'Perhatikan <strong>menara tangga 3 lapis</strong> berikut. Banyak seluruh kubus satuan penyusunnya adalah ....',
+        visual: stair3.svg,
+        steps: [
+          'Tahap 1: Lapis bawah = ' + st1 + ', lapis tengah = ' + st2 + ', lapis atas = ' + st3 + '.',
+          'Tahap 2: Total = ' + st1 + ' + ' + st2 + ' + ' + st3 + ' = <strong>' + stair3.total + ' kubus satuan</strong>.'
+        ]
+      }));
+
+      var miss = pick([1, 2, 3]);
+      var hollow = buildHollowTopCuboid(miss);
+      pool.push(makeMCQ(hollow.total + ' kubus satuan', [(hollow.total - 1) + ' kubus satuan', (hollow.total + 1) + ' kubus satuan', '12 kubus satuan'], {
+        id: 'b2-hollow-' + miss, bab: 'BAB 2', topic: 'Kubus Satuan',
+        text: 'Sebuah balok kubus satuan memiliki <strong>sebagian sudut atas yang berkurang</strong>. Jumlah kubus satuan tersisa adalah ....',
+        visual: hollow.svg,
+        steps: [
+          'Tahap 1: Lapis bawah (utuh) = 3 &times; 2 = 6 kubus.',
+          'Tahap 2: Lapis atas = 6 &minus; ' + miss + ' = ' + hollow.upper + ' kubus.',
+          'Tahap 3: Total = 6 + ' + hollow.upper + ' = <strong>' + hollow.total + ' kubus satuan</strong>.'
+        ]
+      }));
+
+      // Jaring-jaring kubus (3 pola)
+      var nv = pick([0, 1, 2]);
+      var lset = pick([['A','B','C','D','E','F'], ['1','2','3','4','5','6'], ['P','Q','R','S','T','U']]);
+      pool.push(makeMCQ('Sisi ' + lset[4], ['Sisi ' + lset[0], 'Sisi ' + lset[1], 'Sisi ' + lset[3]], {
+        id: 'b2-net-' + nv + lset[2], bab: 'BAB 2', topic: 'Jaring-jaring Kubus',
+        text: 'Jika persegi <strong>' + lset[2] + '</strong> menjadi alas kubus, persegi manakah yang menjadi tutup atasnya?',
+        visual: svgCubeNet(nv, lset, lset[2]),
+        steps: [
+          'Tahap 1: Baris mendatar: ' + lset[1] + ' – ' + lset[2] + ' – ' + lset[3] + ' – ' + lset[4] + '.',
+          'Tahap 2: Sisi berseberangan dengan ' + lset[2] + ' (terpisah 1 kotak) adalah <strong>Sisi ' + lset[4] + '</strong>.'
+        ]
+      }));
+
+      // Sudut (tanpa "sudut sepihak")
+      var ak = pick([45, 50, 55, 60]), al = pick([55, 60, 65, 70]);
+      var am = 180 - (ak + al);
+      pool.push(makeMCQ(am + '&deg;', [(am - 10) + '&deg;', (am + 10) + '&deg;', (am + 15) + '&deg;'], {
+        id: 'b2-tri-' + ak + al, bab: 'BAB 2', topic: 'Sudut',
+        text: 'Pada segitiga KLM di bawah, jika &ang;K = ' + ak + '&deg; dan &ang;L = ' + al + '&deg;, berapakah besar &ang;M?',
+        visual: svgTriangle(ak, al),
+        steps: [
+          'Tahap 1: Total sudut segitiga = <strong>180&deg;</strong>.',
+          'Tahap 2: &ang;M = 180&deg; &minus; (' + ak + '&deg; + ' + al + '&deg;) = 180&deg; &minus; ' + (ak + al) + '&deg; = <strong>' + am + '&deg;</strong>.'
+        ]
+      }));
+
+      var tb = pick([50, 55, 60, 65, 70]);
+      var ta = 360 - (90 + 90 + tb);
+      pool.push(makeMCQ(ta + '&deg;', [(ta - 10) + '&deg;', (ta + 10) + '&deg;', (90 + tb) + '&deg;'], {
+        id: 'b2-trap-' + tb, bab: 'BAB 2', topic: 'Sudut',
+        text: 'Pada trapesium siku-siku ABCD, &ang;B = ' + tb + '&deg; dan &ang;C = &ang;D = 90&deg;. Berapakah besar &ang;A?',
+        visual: svgTrapezoidRight(tb),
+        steps: [
+          'Tahap 1: Total sudut segiempat = <strong>360&deg;</strong>.',
+          'Tahap 2: &ang;A = 360&deg; &minus; (90&deg; + 90&deg; + ' + tb + '&deg;) = <strong>' + ta + '&deg;</strong>.'
+        ]
+      }));
+
+      var pa = pick([55, 60, 65, 70]);
+      var pb = (360 - 2 * pa) / 2;
+      pool.push(makeMCQ(pb + '&deg;', [(pb - 10) + '&deg;', (pb + 10) + '&deg;', pa + '&deg;'], {
+        id: 'b2-para-' + pa, bab: 'BAB 2', topic: 'Sudut',
+        text: 'Pada jajargenjang ABCD, diketahui &ang;A = ' + pa + '&deg;. Berapakah besar &ang;B?',
+        visual: svgParallelogram(pa),
+        steps: [
+          'Tahap 1: Sudut berhadapan sama besar, jadi &ang;C = &ang;A = ' + pa + '&deg;.',
+          'Tahap 2: Total sudut segiempat = <strong>360&deg;</strong>, maka &ang;B + &ang;D = 360&deg; &minus; ' + (2 * pa) + '&deg; = ' + (360 - 2 * pa) + '&deg;.',
+          'Tahap 3: &ang;B = ' + (360 - 2 * pa) + '&deg; &divide; 2 = <strong>' + pb + '&deg;</strong>.'
+        ]
+      }));
+
+      var kA = pick([60, 70, 80]), kC = pick([100, 110, 120]);
+      var kB = (360 - kA - kC) / 2;
+      pool.push(makeMCQ(kB + '&deg;', [(kB - 10) + '&deg;', (kB + 10) + '&deg;', (kB + 20) + '&deg;'], {
+        id: 'b2-kite-' + kA + kC, bab: 'BAB 2', topic: 'Sudut',
+        text: 'Pada layang-layang ABCD, &ang;A = ' + kA + '&deg; dan &ang;C = ' + kC + '&deg;. Berapakah besar &ang;B?',
+        visual: svgKite(kA, kC),
+        steps: [
+          'Tahap 1: Total sudut segiempat = <strong>360&deg;</strong>, dan pada layang-layang &ang;B = &ang;D.',
+          'Tahap 2: &ang;B + &ang;D = 360&deg; &minus; (' + kA + '&deg; + ' + kC + '&deg;) = ' + (360 - kA - kC) + '&deg;.',
+          'Tahap 3: &ang;B = ' + (360 - kA - kC) + '&deg; &divide; 2 = <strong>' + kB + '&deg;</strong>.'
+        ]
+      }));
+
+      var hrClock = pick([2, 3, 4, 5]);
+      pool.push(makeMCQ((hrClock * 30) + '&deg;', [((hrClock * 30) - 15) + '&deg;', ((hrClock * 30) + 30) + '&deg;', ((hrClock * 30) - 30) + '&deg;'], {
+        id: 'b2-clock-' + hrClock, bab: 'BAB 2', topic: 'Sudut',
+        text: 'Jarum jam menunjukkan pukul <strong>0' + hrClock + '.00</strong>. Besar sudut terkecil yang terbentuk adalah ....',
+        visual: svgClock(hrClock),
+        steps: ['Tahap 1: Tiap 1 jam = 360&deg; &divide; 12 = 30&deg;.', 'Tahap 2: ' + hrClock + ' &times; 30&deg; = <strong>' + (hrClock * 30) + '&deg;</strong>.']
+      }));
+
+      // KO Bilangan Cacah
+      var oA = pick([240, 320, 420]), oB = pick([25, 35, 45]), oC = pick([6, 8]), oD = pick([120, 150]);
+      var oAns = oA + oB * oC - oD;
+      pool.push(makeMCQ(fmtNum(oAns), [fmtNum(oAns - 20), fmtNum(oAns + 20), fmtNum(oAns + 40)], {
+        id: 'b2-ko-' + oA, bab: 'BAB 2', topic: 'KO Bilangan Cacah',
+        text: 'Hasil dari <strong>' + oA + ' + ' + oB + ' &times; ' + oC + ' &minus; ' + oD + '</strong> adalah ....',
+        steps: ['<div class="ko-box">' + oA + ' + ' + oB + ' &times; ' + oC + ' &minus; ' + oD + '<br>= ' + oA + ' + ' + (oB * oC) + ' &minus; ' + oD + '<br>= ' + (oA + oB * oC) + ' &minus; ' + oD + '<br><strong>= ' + fmtNum(oAns) + '</strong></div>']
+      }));
+
+      // Soal Cerita Bilangan Cacah
+      var bAwal = pick([2450, 3475]), bMasuk = pick([1280, 1685]), bPinjam = pick([640, 895]);
+      var bSisa = bAwal + bMasuk - bPinjam;
+      pool.push(makeMCQ(fmtNum(bSisa) + ' buku', [fmtNum(bSisa - 100) + ' buku', fmtNum(bSisa + 100) + ' buku', fmtNum(bSisa + 210) + ' buku'], {
+        id: 'b2-cerita-' + bAwal, bab: 'BAB 2', topic: 'Cerita Cacah',
+        text: 'Perpustakaan memiliki ' + fmtNum(bAwal) + ' buku. Datang sumbangan ' + fmtNum(bMasuk) + ' buku, lalu dipinjam ' + fmtNum(bPinjam) + ' buku. Sisa buku sekarang adalah ....',
+        steps: ['Tahap 1: ' + fmtNum(bAwal) + ' + ' + fmtNum(bMasuk) + ' = ' + fmtNum(bAwal + bMasuk) + '.', 'Tahap 2: ' + fmtNum(bAwal + bMasuk) + ' &minus; ' + fmtNum(bPinjam) + ' = <strong>' + fmtNum(bSisa) + ' buku</strong>.']
+      }));
+
+      // ================= BAB 3: Pembulatan, Taksiran & TAKONSA =================
+      var brg1 = pick([18700, 23400]), brg2 = pick([14800, 19200]);
+      var r1 = Math.round(brg1 / 1000) * 1000, r2 = Math.round(brg2 / 1000) * 1000;
+      pool.push(makeMCQ(fmtRp(r1 + r2), [fmtRp(r1 + r2 - 1000), fmtRp(r1 + r2 + 1000), fmtRp(r1 + r2 + 2000)], {
+        id: 'b3-pemb-' + brg1, bab: 'BAB 3', topic: 'Cerita Pembulatan',
+        text: 'Alya membeli buku ' + fmtRp(brg1) + ' dan tempat pensil ' + fmtRp(brg2) + '. Taksiran total belanja ke <strong>ribuan terdekat</strong> adalah ....',
+        steps: ['Tahap 1: ' + fmtRp(brg1) + ' &rarr; ' + fmtRp(r1) + ', ' + fmtRp(brg2) + ' &rarr; ' + fmtRp(r2) + '.', 'Tahap 2: Total = <strong>' + fmtRp(r1 + r2) + '</strong>.']
+      }));
+
+      var eA = pick([289, 312]), eB = pick([48, 52]), eC = pick([103, 198]);
+      var reA = Math.round(eA / 100) * 100, reB = Math.round(eB / 10) * 10, reC = Math.round(eC / 100) * 100;
+      var eAns = reA + reB * 10 - reC;
+      pool.push(makeMCQ(fmtNum(eAns), [fmtNum(eAns + 100), fmtNum(eAns - 100), fmtNum(eAns + 200)], {
+        id: 'b3-ko-est-' + eA, bab: 'BAB 3', topic: 'KO Estimasi',
+        text: 'Taksiran hasil <strong>' + eA + ' + ' + eB + ' &times; 10 &minus; ' + eC + '</strong> adalah ....',
+        steps: ['<div class="ko-box">' + reA + ' + ' + reB + ' &times; 10 &minus; ' + reC + '<br>= ' + reA + ' + ' + (reB * 10) + ' &minus; ' + reC + '<br>= ' + (reA + reB * 10) + ' &minus; ' + reC + '<br><strong>= ' + fmtNum(eAns) + '</strong></div>']
+      }));
+
+      var ton = pick([2, 3]), kw = pick([4, 6]);
+      var totalKg = ton * 1000 + kw * 100;
+      pool.push(makeMCQ(fmtNum(totalKg) + ' kg', [fmtNum(totalKg - 100) + ' kg', fmtNum(totalKg + 100) + ' kg', fmtNum(ton * 100 + kw * 10) + ' kg'], {
+        id: 'b3-berat-' + ton + kw, bab: 'BAB 3', topic: 'TAKONSA Berat',
+        text: 'Truk mengangkut ' + ton + ' ton beras dan ' + kw + ' kuintal jagung. Total berat dalam satuan <strong>kg</strong> adalah ....',
+        steps: [
+          'Tahap 1: Konversi masing-masing ke kg menggunakan tabel TAKONSA Berat.',
+          renderTakonsaTable('weight', 'T', 'kg', ton),
+          renderTakonsaTable('weight', 'Kw', 'kg', kw),
+          'Tahap 2: Jumlahkan hasilnya: ' + fmtNum(ton * 1000) + ' + ' + fmtNum(kw * 100) + ' = <strong>' + fmtNum(totalKg) + ' kg</strong>.'
+        ]
+      }));
+
+      var mVal = pick([15, 25]), cmVal = pick([450, 350]);
+      var cmAns = mVal * 100 + cmVal - 200;
+      pool.push(makeMCQ(fmtNum(cmAns) + ' cm', [fmtNum(cmAns - 100) + ' cm', fmtNum(cmAns + 100) + ' cm', fmtNum(cmAns + 200) + ' cm'], {
+        id: 'b3-panjang-' + mVal, bab: 'BAB 3', topic: 'KO TAKONSA',
+        text: 'Hasil dari <strong>' + mVal + ' m + ' + cmVal + ' cm &minus; 2 m</strong> dalam satuan <strong>cm</strong> adalah ....',
+        steps: [
+          renderTakonsaTable('length', 'm', 'cm', mVal),
+          renderTakonsaTable('length', 'm', 'cm', 2),
+          '<div class="ko-box">' + (mVal * 100) + ' cm + ' + cmVal + ' cm &minus; 200 cm<br>= ' + (mVal * 100 + cmVal) + ' &minus; 200<br><strong>= ' + fmtNum(cmAns) + ' cm</strong></div>'
+        ]
+      }));
+
+      var literA = pick([4, 6, 8]), cm3B = pick([1500, 2500]);
+      var vAns = literA * 1000 - cm3B;
+      pool.push(makeMCQ(fmtNum(vAns) + ' cm&sup3;', [fmtNum(vAns - 500) + ' cm&sup3;', fmtNum(vAns + 500) + ' cm&sup3;', fmtNum(vAns + 1000) + ' cm&sup3;'], {
+        id: 'b3-vol-' + literA, bab: 'BAB 3', topic: 'TAKONSA Volume',
+        text: 'Galon berisi ' + literA + ' liter air, dituang ' + fmtNum(cm3B) + ' cm&sup3;. Sisa air dalam satuan <strong>cm&sup3;</strong> adalah ....',
+        steps: ['Tahap 1: 1 liter = 1 dm&sup3; = 1.000 cm&sup3;.', 'Tahap 2: ' + fmtNum(literA * 1000) + ' &minus; ' + fmtNum(cm3B) + ' = <strong>' + fmtNum(vAns) + ' cm&sup3;</strong>.']
+      }));
+
+      var jamA = pick([2, 3]), mntB = pick([25, 45]);
+      var totMnt = jamA * 60 + mntB - 15;
+      pool.push(makeMCQ(totMnt + ' menit', [(totMnt - 15) + ' menit', (totMnt + 15) + ' menit', (totMnt + 30) + ' menit'], {
+        id: 'b3-waktu-' + jamA, bab: 'BAB 3', topic: 'TAKONSA Waktu',
+        text: 'Hasil dari <strong>' + jamA + ' jam + ' + mntB + ' menit &minus; 15 menit</strong> adalah ....',
+        steps: ['<div class="ko-box">' + (jamA * 60) + ' menit + ' + mntB + ' menit &minus; 15 menit<br>= ' + (jamA * 60 + mntB) + ' &minus; 15<br><strong>= ' + totMnt + ' menit</strong></div>']
+      }));
+
+      // ================= BAB 4: Luas & Keliling Bangun Datar =================
+      var hw = pick([14, 16, 18]), hr = pick([8, 10]), ht = hr + pick([6, 8]);
+      var hArea = hw * hr + (hw * (ht - hr)) / 2;
+      pool.push(makeMCQ(hArea + ' m&sup2;', [(hArea - 16) + ' m&sup2;', (hArea + 16) + ' m&sup2;', (hw * hr + hw * (ht - hr)) + ' m&sup2;'], {
+        id: 'b4-gab-' + hw + hr, bab: 'BAB 4', topic: 'Luas Gabungan',
+        text: 'Denah tampak depan bangunan (persegi panjang ' + hw + ' m &times; ' + hr + ' m + atap segitiga, tinggi total ' + ht + ' m). Luas totalnya adalah ....',
+        visual: svgCompositeHouse(hw, hr, ht),
+        steps: [
+          'Tahap 1: Luas persegi panjang = ' + hw + ' &times; ' + hr + ' = ' + (hw * hr) + ' m&sup2;.',
+          'Tahap 2: Luas segitiga = &frac12; &times; ' + hw + ' &times; ' + (ht - hr) + ' = ' + ((hw * (ht - hr)) / 2) + ' m&sup2;.',
+          'Tahap 3: Total = <strong>' + hArea + ' m&sup2;</strong>.'
+        ]
+      }));
+
+      var pT = pick([18, 22]), lT = pick([12, 14]);
+      var kelT = 2 * (pT + lT);
+      pool.push(makeMCQ(kelT + ' m', [(pT + lT) + ' m', (kelT + 8) + ' m', (pT * lT) + ' m'], {
+        id: 'b4-kel-' + pT, bab: 'BAB 4', topic: 'Cerita Keliling',
+        text: 'Kebun persegi panjang berukuran ' + pT + ' m &times; ' + lT + ' m akan dipagari sekelilingnya. Panjang pagar yang dibutuhkan adalah ....',
+        steps: ['Tahap 1: Keliling = 2 &times; (p + l).', 'Tahap 2: 2 &times; (' + pT + ' + ' + lT + ') = <strong>' + kelT + ' m</strong>.']
+      }));
+
+      var kmPagar = pick([2, 3]);
+      pool.push(makeMCQ(fmtNum(kmPagar * 1000) + ' m', [fmtNum(kmPagar * 100) + ' m', fmtNum(kmPagar * 10000) + ' m', fmtNum(kmPagar * 500) + ' m'], {
+        id: 'b4-takonsa-km-' + kmPagar, bab: 'BAB 4', topic: 'TAKONSA Jarak',
+        text: 'Jarak lintasan lari mengelilingi taman adalah ' + kmPagar + ' km. Nyatakan jarak tersebut dalam satuan <strong>m</strong>!',
+        steps: [
+          'Tahap 1: Gunakan tabel TAKONSA Panjang dari km ke m.',
+          renderTakonsaTable('length', 'km', 'm', kmPagar),
+          'Tahap 2: Hasilnya adalah <strong>' + fmtNum(kmPagar * 1000) + ' m</strong>.'
+        ]
+      }));
+
+      var sL = pick([12, 14]), pR = pick([8, 10]), lR = 6;
+      var koL = sL * sL - pR * lR;
+      pool.push(makeMCQ(koL + ' m&sup2;', [(koL - 12) + ' m&sup2;', (koL + 12) + ' m&sup2;', (sL * sL) + ' m&sup2;'], {
+        id: 'b4-ko-' + sL, bab: 'BAB 4', topic: 'KO Luas',
+        text: 'Sisa luas lahan dihitung dengan <strong>(' + sL + ' &times; ' + sL + ') &minus; (' + pR + ' &times; ' + lR + ')</strong> = ....',
+        steps: ['<div class="ko-box">(' + sL + ' &times; ' + sL + ') &minus; (' + pR + ' &times; ' + lR + ')<br>= ' + (sL * sL) + ' &minus; ' + (pR * lR) + '<br><strong>= ' + koL + ' m&sup2;</strong></div>']
+      }));
+
+      // ================= BAB 5: Volume Bangun Ruang =================
+      var rBak = pick([100, 120]);
+      var vLiter = Math.round((rBak * rBak * rBak) / 1000);
+      pool.push(makeMCQ(fmtNum(vLiter / 2) + ' liter', [fmtNum(vLiter) + ' liter', fmtNum(vLiter / 2 - 100) + ' liter', fmtNum(vLiter / 2 + 100) + ' liter'], {
+        id: 'b5-kubus-' + rBak, bab: 'BAB 5', topic: 'Volume Kubus',
+        text: 'Bak wudu kubus berusuk ' + rBak + ' cm baru terisi setengah bagian. Berapa liter air lagi agar penuh?',
+        steps: ['Tahap 1: Volume penuh = ' + rBak + '&sup3; = ' + fmtNum(vLiter) + ' liter.', 'Tahap 2: Sisa = &frac12; &times; ' + fmtNum(vLiter) + ' = <strong>' + fmtNum(vLiter / 2) + ' liter</strong>.']
+      }));
+
+      var rTab = pick([7, 14]), tTab = pick([10, 20]);
+      var vTab = (22 / 7) * rTab * rTab * tTab;
+      pool.push(makeMCQ(fmtNum(vTab) + ' cm&sup3;', [fmtNum(vTab - 220) + ' cm&sup3;', fmtNum(vTab + 220) + ' cm&sup3;', fmtNum(vTab / 2) + ' cm&sup3;'], {
+        id: 'b5-tabung-' + rTab + tTab, bab: 'BAB 5', topic: 'Volume Tabung',
+        text: 'Tabung berjari-jari ' + rTab + ' cm dan tinggi ' + tTab + ' cm (&pi; = 22/7). Volumenya adalah ....',
+        steps: ['Tahap 1: V = &pi; &times; r &times; r &times; t.', 'Tahap 2: 22/7 &times; ' + rTab + ' &times; ' + rTab + ' &times; ' + tTab + ' = <strong>' + fmtNum(vTab) + ' cm&sup3;</strong>.']
+      }));
+
+      var aPr = pick([6, 8]), tPr = pick([12, 15]);
+      var vPr = ((aPr * 10) / 2) * tPr;
+      pool.push(makeMCQ(fmtNum(vPr) + ' cm&sup3;', [fmtNum(vPr * 2) + ' cm&sup3;', fmtNum(vPr - 60) + ' cm&sup3;', fmtNum(vPr + 60) + ' cm&sup3;'], {
+        id: 'b5-prisma-' + aPr + tPr, bab: 'BAB 5', topic: 'Volume Prisma',
+        text: 'Prisma segitiga memiliki alas (a = ' + aPr + ' cm, t = 10 cm) dan tinggi prisma ' + tPr + ' cm. Volumenya adalah ....',
+        steps: ['Tahap 1: Luas alas = &frac12; &times; ' + aPr + ' &times; 10 = ' + (aPr * 5) + ' cm&sup2;.', 'Tahap 2: V = ' + (aPr * 5) + ' &times; ' + tPr + ' = <strong>' + fmtNum(vPr) + ' cm&sup3;</strong>.']
+      }));
+
+      var sKub = pick([4, 5]);
+      var koVol = sKub * sKub * sKub + 6 * 4 * 5;
+      pool.push(makeMCQ(koVol + ' cm&sup3;', [(koVol - 20) + ' cm&sup3;', (koVol + 20) + ' cm&sup3;', (koVol + 10) + ' cm&sup3;'], {
+        id: 'b5-ko-' + sKub, bab: 'BAB 5', topic: 'KO Volume',
+        text: 'Hitung volume gabungan: <strong>' + sKub + '&sup3; + (6 &times; 4 &times; 5)</strong> = ....',
+        steps: ['<div class="ko-box">' + sKub + '&sup3; + (6 &times; 4 &times; 5)<br>= ' + (sKub * sKub * sKub) + ' + 120<br><strong>= ' + koVol + ' cm&sup3;</strong></div>']
+      }));
+
+      var kgBeras = pick([12, 18, 24]);
+      pool.push(makeMCQ(fmtNum(kgBeras * 1000) + ' g', [fmtNum(kgBeras * 100) + ' g', fmtNum(kgBeras * 10) + ' g', fmtNum(kgBeras * 10000) + ' g'], {
+        id: 'b5-takonsa-g-' + kgBeras, bab: 'BAB 5', topic: 'TAKONSA Berat',
+        text: 'Persediaan beras di gudang sebanyak ' + kgBeras + ' kg. Jika diubah ke satuan <strong>g</strong> menjadi ....',
+        steps: [
+          'Tahap 1: Konversi kg ke g menggunakan tabel TAKONSA Berat.',
+          renderTakonsaTable('weight', 'kg', 'g', kgBeras),
+          'Tahap 2: Jadi, ' + kgBeras + ' kg = <strong>' + fmtNum(kgBeras * 1000) + ' g</strong>.'
+        ]
+      }));
+
+      // ================= BAB 6: Pengolahan Data =================
+      var bVals = pick([[16, 24, 18, 28, 34], [14, 20, 16, 26, 34]]);
+      var bSum = bVals.reduce(function(a, b) { return a + b; }, 0);
+      var bMean = bSum / 5;
+      pool.push(makeMCQ(bMean + ' buku', [(bMean - 2) + ' buku', (bMean + 2) + ' buku', (bMean + 4) + ' buku'], {
+        id: 'b6-line-' + bSum, bab: 'BAB 6', topic: 'Grafik Garis',
+        text: 'Grafik garis menunjukkan jumlah buku dibaca Senin–Jumat. Rata-rata buku dibaca per hari adalah ....',
+        visual: svgLineChart(['Sen', 'Sel', 'Rab', 'Kam', 'Jum'], bVals, 'Buku Dibaca per Hari'),
+        steps: ['Tahap 1: Total = ' + bVals.join(' + ') + ' = ' + bSum + '.', 'Tahap 2: Rata-rata = ' + bSum + ' &divide; 5 = <strong>' + bMean + ' buku</strong>.']
+      }));
+
+      pool.push(makeMCQ('40 botol', ['30 botol', '35 botol', '45 botol'], {
+        id: 'b6-bar-1', bab: 'BAB 6', topic: 'Diagram Batang',
+        text: 'Perhatikan diagram batang pengumpulan botol di 5 RT. Selisih terbanyak dan paling sedikit adalah ....',
+        visual: svgBarChart(['RT 1', 'RT 2', 'RT 3', 'RT 4', 'RT 5'], [85, 110, 95, 125, 115], 'Botol Terkumpul per RT'),
+        steps: ['Tahap 1: Tertinggi = 125 botol, terendah = 85 botol.', 'Tahap 2: Selisih = 125 &minus; 85 = <strong>40 botol</strong>.']
+      }));
+
+      var d1 = pick([70, 75]), d2 = pick([80, 85]), d3 = pick([90, 95]);
+      var dSum = d1 + d2 + d3 + 100;
+      var dMean = dSum / 4;
+      pool.push(makeMCQ(String(dMean).replace('.', ','), [String(dMean - 2.5).replace('.', ','), String(dMean + 2.5).replace('.', ','), String(dMean + 5).replace('.', ',')], {
+        id: 'b6-ko-' + dSum, bab: 'BAB 6', topic: 'KO Pengolahan Data',
+        text: 'Hitung rata-rata dengan KO: <strong>(' + d1 + ' + ' + d2 + ' + ' + d3 + ' + 100) &divide; 4</strong> = ....',
+        steps: ['<div class="ko-box">(' + d1 + ' + ' + d2 + ' + ' + d3 + ' + 100) &divide; 4<br>= ' + dSum + ' &divide; 4<br><strong>= ' + String(dMean).replace('.', ',') + '</strong></div>']
+      }));
+
+      pool.push(makeMCQ('80', ['70', '90', '100'], {
+        id: 'b6-modus-1', bab: 'BAB 6', topic: 'Cerita Data',
+        text: 'Nilai ulangan: 70 (4 siswa), 80 (8 siswa), 90 (5 siswa), 100 (3 siswa). Modus data tersebut adalah ....',
+        steps: ['Tahap 1: Modus adalah nilai yang paling sering muncul.', 'Tahap 2: Nilai 80 muncul paling banyak (8 siswa).']
+      }));
+
+      var cmTinggi = pick([145, 160, 175]);
+      pool.push(makeMCQ((cmTinggi / 100).toLocaleString('id-ID') + ' m', [(cmTinggi / 10).toLocaleString('id-ID') + ' m', (cmTinggi * 10) + ' m', (cmTinggi / 1000).toLocaleString('id-ID') + ' m'], {
+        id: 'b6-takonsa-m-' + cmTinggi, bab: 'BAB 6', topic: 'TAKONSA Tinggi',
+        text: 'Tinggi badan rata-rata siswa pada pendataan adalah ' + cmTinggi + ' cm. Dalam satuan <strong>m</strong> adalah ....',
+        steps: [
+          'Tahap 1: Naik 2 tangga pada TAKONSA Panjang (cm ke m).',
+          renderTakonsaTable('length', 'cm', 'm', cmTinggi),
+          'Tahap 2: Hasilnya <strong>' + (cmTinggi / 100).toLocaleString('id-ID') + ' m</strong>.'
+        ]
+      }));
+
+      // ================= BAB 7: FPB, KPK & Pecahan =================
+      pool.push(makeMCQ('Pukul 07.04', ['Pukul 07.16', 'Pukul 07.28', 'Pukul 07.40'], {
+        id: 'b7-kpk-1', bab: 'BAB 7', topic: 'Cerita KPK',
+        text: 'Lampu A menyala tiap 8 menit dan Lampu B tiap 12 menit. Jika bersama pukul 06.40, pukul berapa menyala bersama lagi?',
+        steps: ['Tahap 1: KPK(8, 12) = 24 menit.', 'Tahap 2: 06.40 + 24 menit = <strong>Pukul 07.04</strong>.']
+      }));
+
+      pool.push(makeMCQ('18 bingkisan', ['9 bingkisan', '12 bingkisan', '24 bingkisan'], {
+        id: 'b7-fpb-1', bab: 'BAB 7', topic: 'Cerita FPB',
+        text: 'Ibu punya 54 penggaris dan 72 spidol untuk dibuat bingkisan sama rata. Paling banyak bingkisan yang dapat dibuat adalah ....',
+        steps: ['Tahap 1: 54 = 2 &times; 3&sup3;, 72 = 2&sup3; &times; 3&sup2;.', 'Tahap 2: FPB = 2 &times; 3&sup2; = <strong>18 bingkisan</strong>.']
+      }));
+
+      pool.push(makeMCQ(fracHTML(5, 8), [fracHTML(3, 8), fracHTML(7, 8), fracHTML(1, 2)], {
+        id: 'b7-ko-pec-1', bab: 'BAB 7', topic: 'KO Pecahan',
+        text: 'Hasil dari <strong>(' + fracHTML(1, 2) + ' + ' + fracHTML(1, 4) + ') &times; ' + fracHTML(5, 6) + '</strong> adalah ....',
+        steps: ['<div class="ko-box">(' + fracHTML(2, 4) + ' + ' + fracHTML(1, 4) + ') &times; ' + fracHTML(5, 6) + '<br>= ' + fracHTML(3, 4) + ' &times; ' + fracHTML(5, 6) + '<br>= ' + fracHTML(15, 24) + ' = <strong>' + fracHTML(5, 8) + '</strong></div>']
+      }));
+
+      pool.push(makeMCQ('1,5 kg', ['1 kg', '2 kg', '2,5 kg'], {
+        id: 'b7-cerita-pec', bab: 'BAB 7', topic: 'Cerita Pecahan',
+        text: 'Ibu membeli 2 kg gula pasir. Sebanyak ' + fracHTML(1, 4) + ' bagian dipakai membuat kue. Sisa gula sekarang adalah ....',
+        steps: ['Tahap 1: Dipakai = &frac14; &times; 2 kg = 0,5 kg.', 'Tahap 2: Sisa = 2 &minus; 0,5 = <strong>1,5 kg</strong>.']
+      }));
+
+      pool.push(makeMCQ('0,36 dan 36%', ['0,32 dan 32%', '0,45 dan 45%', '0,64 dan 64%'], {
+        id: 'b7-persen-1', bab: 'BAB 7', topic: 'Pecahan & Persen',
+        text: 'Bentuk desimal dan persen dari pecahan ' + fracHTML(9, 25) + ' berturut-turut adalah ....',
+        steps: ['Tahap 1: 9/25 &times; 4/4 = 36/100.', 'Tahap 2: <strong>0,36 dan 36%</strong>.']
+      }));
+
+      var kwGula = pick([3, 5]);
+      pool.push(makeMCQ(fmtNum(kwGula * 100) + ' kg', [fmtNum(kwGula * 1000) + ' kg', fmtNum(kwGula * 10) + ' kg', fmtNum(kwGula * 50) + ' kg'], {
+        id: 'b7-takonsa-kw-' + kwGula, bab: 'BAB 7', topic: 'TAKONSA Berat',
+        text: 'Koperasi membeli ' + kwGula + ' kuintal gula pasir untuk dibagikan. Beratnya dalam <strong>kg</strong> adalah ....',
+        steps: [
+          'Tahap 1: Gunakan tabel TAKONSA Berat dari Kw ke kg.',
+          renderTakonsaTable('weight', 'Kw', 'kg', kwGula),
+          'Tahap 2: Hasilnya <strong>' + fmtNum(kwGula * 100) + ' kg</strong>.'
+        ]
+      }));
+
+      return pool;
+    }
+
+    function pickRoundRobin(items, count, groupByBab) {
+      var groups = {};
+      for (var i = 0; i < items.length; i++) {
+        var q = items[i];
+        var key = groupByBab ? (q.bab + '__' + q.topic) : q.topic;
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(q);
+      }
+      var keys = shuffle(Object.keys(groups));
+      for (var k = 0; k < keys.length; k++) {
+        groups[keys[k]] = shuffle(groups[keys[k]]);
+      }
+      var out = [];
+      var round = 0;
+      var added = true;
+      while (added && out.length < count) {
+        added = false;
+        for (var j = 0; j < keys.length; j++) {
+          if (out.length >= count) break;
+          var arr = groups[keys[j]];
+          if (round < arr.length) {
+            out.push(arr[round]);
+            added = true;
+          }
+        }
+        round++;
+      }
+      return out;
+    }
+
+    function generateSessionQuestions(mode) {
+      var target = QUESTIONS_PER_SESSION;
+      var pool = buildQuestionPool();
+
+      if (mode === 'ALL') {
+        var allPicked = pickRoundRobin(pool, target, true);
+        var guardAll = 0;
+        while (allPicked.length < target && guardAll < 10) {
+          var extraAll = shuffle(buildQuestionPool());
+          for (var i = 0; i < extraAll.length && allPicked.length < target; i++) {
+            allPicked.push(extraAll[i]);
+          }
+          guardAll++;
+        }
+        return shuffle(allPicked.slice(0, target));
+      }
+
+      var babNum = parseInt(mode.replace('BAB ', ''), 10);
+      var mainPool = pool.filter(function(q) { return q.bab === mode; });
+
+      // BAB 2: tetap 20 soal fokus BAB 2
+      if (isNaN(babNum) || babNum <= 2) {
+        var b2Picked = pickRoundRobin(mainPool, target, false);
+        var guard2 = 0;
+        while (b2Picked.length < target && guard2 < 10) {
+          var extra2 = shuffle(buildQuestionPool().filter(function(q) { return q.bab === mode; }));
+          for (var m = 0; m < extra2.length && b2Picked.length < target; m++) {
+            b2Picked.push(extra2[m]);
+          }
+          guard2++;
+        }
+        return shuffle(b2Picked.slice(0, target));
+      }
+
+      // BAB 3..7: ~70-75% dari BAB k (15 soal) + ~25-30% spiral review dari BAB 2..BAB k-1 (5 soal)
+      var mainCount = 15;
+      var reviewCount = target - mainCount;
+
+      var mainPicked = pickRoundRobin(mainPool, mainCount, false);
+      var guardMain = 0;
+      while (mainPicked.length < mainCount && guardMain < 10) {
+        var extraMain = shuffle(buildQuestionPool().filter(function(q) { return q.bab === mode; }));
+        for (var a = 0; a < extraMain.length && mainPicked.length < mainCount; a++) {
+          mainPicked.push(extraMain[a]);
+        }
+        guardMain++;
+      }
+      mainPicked = mainPicked.slice(0, mainCount);
+
+      var prevPool = pool.filter(function(q) {
+        var n = parseInt(q.bab.replace('BAB ', ''), 10);
+        return n >= 2 && n < babNum;
+      });
+      var prevPicked = pickRoundRobin(prevPool, reviewCount, true);
+      var guardRev = 0;
+      while (prevPicked.length < reviewCount && guardRev < 10) {
+        var extraRev = shuffle(buildQuestionPool().filter(function(q) {
+          var n = parseInt(q.bab.replace('BAB ', ''), 10);
+          return n >= 2 && n < babNum;
+        }));
+        for (var b = 0; b < extraRev.length && prevPicked.length < reviewCount; b++) {
+          prevPicked.push(extraRev[b]);
+        }
+        guardRev++;
+      }
+      prevPicked = prevPicked.slice(0, reviewCount).map(function(q) {
+        var copy = {};
+        for (var key in q) {
+          if (q.hasOwnProperty(key)) copy[key] = q[key];
+        }
+        copy.reviewFrom = q.bab;
+        return copy;
+      });
+
+      return shuffle(mainPicked.concat(prevPicked));
+    }
+
+    // ==================== STATE & NAVIGASI ====================
+    var appState = {
+      student: { name: '', className: '6A', absen: '', mode: 'ALL' },
+      questions: [],
+      answers: [],
+      currentIndex: 0,
+      seconds: 0,
+      timerId: null
+    };
+
+    function showView(viewName) {
+      var views = ['home', 'quiz', 'result', 'dashboard'];
+      for (var i = 0; i < views.length; i++) {
+        var el = document.getElementById('view-' + views[i]);
+        if (el) {
+          if (views[i] === viewName) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        }
+      }
+      if (viewName === 'dashboard') renderDashboard();
+      window.scrollTo(0, 0);
+    }
+
+    function openModal(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+    function closeModal(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function fmtTime(sec) {
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return (m < 10 ? '0' + m : String(m)) + ':' + (s < 10 ? '0' + s : String(s));
+    }
+    function startTimer() {
+      stopTimer();
+      appState.seconds = 0;
+      document.getElementById('q-timer').textContent = '00:00';
+      appState.timerId = setInterval(function() {
+        appState.seconds++;
+        document.getElementById('q-timer').textContent = fmtTime(appState.seconds);
+      }, 1000);
+    }
+    function stopTimer() {
+      if (appState.timerId) {
+        clearInterval(appState.timerId);
+        appState.timerId = null;
+      }
+    }
+
+    function handleStart(e) {
+      e.preventDefault();
+      appState.student = {
+        name: document.getElementById('inp-name').value.trim(),
+        className: document.getElementById('inp-class').value,
+        absen: document.getElementById('inp-absen').value.trim(),
+        mode: document.getElementById('inp-mode').value
+      };
+      startSession();
+    }
+
+    function startSession() {
+      newSeed();
+      appState.questions = generateSessionQuestions(appState.student.mode);
+      appState.answers = [];
+      for (var i = 0; i < appState.questions.length; i++) appState.answers.push(null);
+      appState.currentIndex = 0;
+      showView('quiz');
+      startTimer();
+      renderQuestion();
+    }
+
+    function exitQuiz() {
+      stopTimer();
+      showView('home');
+    }
+
+    function renderQuestionNav() {
+      var grid = document.getElementById('q-nav-grid');
+      var html = '';
+      for (var i = 0; i < appState.questions.length; i++) {
+        var ans = appState.answers[i];
+        var cls = 'q-num-btn';
+        if (ans) cls += ans.isCorrect ? ' correct' : ' wrong';
+        else if (i === appState.currentIndex) cls += ' current';
+        html += '<button type="button" class="' + cls + '" onclick="jumpQuestion(' + i + ')">' + (i + 1) + '</button>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function jumpQuestion(idx) {
+      appState.currentIndex = idx;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      var q = appState.questions[appState.currentIndex];
+      var ans = appState.answers[appState.currentIndex];
+      var total = appState.questions.length;
+
+      document.getElementById('q-progress-text').textContent = 'Soal ' + (appState.currentIndex + 1) + ' / ' + total;
+      document.getElementById('q-bab-badge').textContent = q.bab;
+      var revBadge = document.getElementById('q-review-badge');
+      if (q.reviewFrom) {
+        revBadge.textContent = 'Review ' + q.reviewFrom;
+        revBadge.classList.remove('hidden');
+      } else {
+        revBadge.classList.add('hidden');
+      }
+      document.getElementById('q-topic-badge').textContent = q.topic;
+      document.getElementById('q-progress-bar').style.width = (((appState.currentIndex + 1) / total) * 100) + '%';
+
+      var correctCount = 0;
+      for (var c = 0; c < appState.answers.length; c++) {
+        if (appState.answers[c] && appState.answers[c].isCorrect) correctCount++;
+      }
+      document.getElementById('q-correct-count').textContent = correctCount;
+      document.getElementById('q-text').innerHTML = q.text;
+
+      var vis = document.getElementById('q-visual');
+      if (q.visual) {
+        vis.innerHTML = q.visual;
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      var letters = ['A', 'B', 'C', 'D'];
+      var optHTML = '';
+      for (var i = 0; i < q.options.length; i++) {
+        var extra = '';
+        if (ans) {
+          if (i === q.answerIndex) extra = ' opt-correct';
+          else if (i === ans.selectedIdx && !ans.isCorrect) extra = ' opt-wrong';
+        }
+        optHTML += '<button type="button" class="option-btn' + extra + '" ' + (ans ? 'disabled' : '') +
+                   ' onclick="selectAnswer(' + i + ')">' +
+                   '<span class="opt-letter">' + letters[i] + '</span>' +
+                   '<span>' + q.options[i] + '</span></button>';
+      }
+      document.getElementById('q-options').innerHTML = optHTML;
+
+      var expBox = document.getElementById('q-explanation');
+      if (ans) {
+        expBox.classList.remove('hidden', 'exp-correct', 'exp-wrong');
+        expBox.classList.add(ans.isCorrect ? 'exp-correct' : 'exp-wrong');
+        document.getElementById('exp-status').innerHTML = ans.isCorrect
+          ? '<span style="color:#047857;">&#10003; Benar!</span>'
+          : '<span style="color:#be123c;">&#10007; Belum Tepat. Jawaban benar: ' + letters[q.answerIndex] + '</span>';
+        var stHTML = '';
+        for (var s = 0; s < q.steps.length; s++) {
+          stHTML += '<div class="exp-step">' + q.steps[s] + '</div>';
+        }
+        document.getElementById('exp-steps').innerHTML = stHTML;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev').disabled = (appState.currentIndex === 0);
+      var nextBtn = document.getElementById('btn-next');
+      nextBtn.disabled = !ans;
+      nextBtn.textContent = (appState.currentIndex === total - 1) ? 'Lihat Hasil →' : 'Berikutnya →';
+
+      renderQuestionNav();
+    }
+
+    function selectAnswer(idx) {
+      if (appState.answers[appState.currentIndex]) return;
+      var q = appState.questions[appState.currentIndex];
+      appState.answers[appState.currentIndex] = {
+        selectedIdx: idx,
+        isCorrect: (idx === q.answerIndex),
+        bab: q.bab
+      };
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (appState.currentIndex > 0) {
+        appState.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.currentIndex < appState.questions.length - 1) {
+        appState.currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      var total = appState.questions.length;
+      var correct = 0;
+      var bd = {};
+      for (var i = 0; i < total; i++) {
+        var a = appState.answers[i];
+        var bab = appState.questions[i].bab;
+        if (!bd[bab]) bd[bab] = { c: 0, t: 0 };
+        bd[bab].t++;
+        if (a && a.isCorrect) {
+          correct++;
+          bd[bab].c++;
+        }
+      }
+      var wrong = total - correct;
+      var score = correct * 5;
+      var pred = 'Terus Semangat Berlatih!';
+      if (score >= 90) pred = 'Mumtaz! Sangat Baik Sekali';
+      else if (score >= 80) pred = 'Jayyid Jiddan! Baik Sekali';
+      else if (score >= 75) pred = 'Jayyid! Sudah Tuntas';
+
+      var rec = {
+        timestamp: new Date().toLocaleString('id-ID'),
+        name: appState.student.name,
+        className: appState.student.className,
+        absen: appState.student.absen,
+        mode: (appState.student.mode === 'ALL') ? 'Semua BAB' : appState.student.mode,
+        correct: correct,
+        wrong: wrong,
+        total: total,
+        score: score,
+        duration: fmtTime(appState.seconds)
+      };
+
+      var hist = loadHistory();
+      hist.unshift(rec);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(hist));
+      } catch (err) {}
+
+      document.getElementById('res-name').textContent = rec.name;
+      document.getElementById('res-meta').textContent = 'Kelas ' + rec.className + ' • Absen ' + rec.absen + ' • Mode: ' + rec.mode;
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-predicate').textContent = pred;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-time').textContent = rec.duration;
+
+      var bdKeys = Object.keys(bd).sort();
+      var bdHTML = '';
+      for (var k = 0; k < bdKeys.length; k++) {
+        var b = bdKeys[k];
+        bdHTML += '<div class="bd-item"><span>' + b + '</span><span style="color:#047857;">' + bd[b].c + ' / ' + bd[b].t + '</span></div>';
+      }
+      document.getElementById('res-breakdown').innerHTML = bdHTML;
+
+      showView('result');
+    }
+
+    // ==================== DASHBOARD GURU ====================
+    function loadHistory() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (err) {}
+      return [];
+    }
+
+    function renderDashboard() {
+      var all = loadHistory();
+      var q = document.getElementById('d-search').value.trim().toLowerCase();
+      var cls = document.getElementById('d-class').value;
+
+      var filtered = all.filter(function(r) {
+        return r.name.toLowerCase().indexOf(q) !== -1 && (cls === 'ALL' || r.className === cls);
+      });
+
+      document.getElementById('d-total').textContent = filtered.length;
+      if (filtered.length > 0) {
+        var sum = 0, max = 0, pass = 0;
+        for (var i = 0; i < filtered.length; i++) {
+          sum += filtered[i].score;
+          if (filtered[i].score > max) max = filtered[i].score;
+          if (filtered[i].score >= 75) pass++;
+        }
+        document.getElementById('d-avg').textContent = Math.round(sum / filtered.length);
+        document.getElementById('d-max').textContent = max;
+        document.getElementById('d-pass').textContent = Math.round((pass / filtered.length) * 100) + '%';
+      } else {
+        document.getElementById('d-avg').textContent = '0';
+        document.getElementById('d-max').textContent = '0';
+        document.getElementById('d-pass').textContent = '0%';
+      }
+
+      var tbody = document.getElementById('d-tbody');
+      var empty = document.getElementById('d-empty');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      var rows = '';
+      for (var j = 0; j < filtered.length; j++) {
+        var r = filtered[j];
+        var pillCls = (r.score >= 75) ? 'score-pill pass' : 'score-pill warn';
+        rows += '<tr>' +
+                '<td>' + r.timestamp + '</td>' +
+                '<td><strong>' + r.name + '</strong></td>' +
+                '<td>' + r.className + ' / ' + r.absen + '</td>' +
+                '<td>' + r.mode + '</td>' +
+                '<td style="text-align:center;">' + r.correct + '/' + r.total + '</td>' +
+                '<td style="text-align:center;"><span class="' + pillCls + '">' + r.score + '</span></td>' +
+                '<td style="text-align:center;font-family:monospace;">' + r.duration + '</td>' +
+                '</tr>';
+      }
+      tbody.innerHTML = rows;
+    }
+
+    function exportCSV() {
+      var data = loadHistory();
+      if (data.length === 0) return;
+      var headers = ['Tanggal', 'Nama Siswa', 'Kelas', 'Absen', 'Mode', 'Benar', 'Total', 'Skor', 'Waktu'];
+      var lines = [headers.join(',')];
+      for (var i = 0; i < data.length; i++) {
+        var r = data[i];
+        lines.push([
+          '"' + r.timestamp + '"',
+          '"' + r.name.replace(/"/g, '""') + '"',
+          r.className,
+          r.absen,
+          '"' + r.mode + '"',
+          r.correct,
+          r.total,
+          r.score,
+          r.duration
+        ].join(','));
+      }
+      var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'rekap-nilai-mtk-kelas-6.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function resetData() {
+      openModal('reset-modal');
+    }
+    function confirmResetData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, '[]');
+      } catch (err) {}
+      closeModal('reset-modal');
+      renderDashboard();
+    }
+
+    newSeed();
+  </script>
+</body>
+</html>
